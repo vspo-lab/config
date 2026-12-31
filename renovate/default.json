@@ -1,20 +1,54 @@
 {
-    "extends": [
-      "config:recommended",
-      ":separateMultipleMajorReleases",
-      ":timezone(Asia/Tokyo)",
-      "github>vspo-lab/config//renovate/schedule",
-      "github>vspo-lab/config//renovate/automergePin",
-      "github>vspo-lab/config//renovate/automergeTypesMinor",
-      "github>vspo-lab/config//renovate/groupLinters",
-      "github>vspo-lab/config//renovate/vulnerabilityAlerts",
-      "github>vspo-lab/config//renovate/pinGitHubActionDigests",
-      "github>vspo-lab/config//renovate/minimumReleaseAge",
-      "github>vspo-lab/config//renovate/aqua",
-      "github>aquaproj/aqua-renovate-config#2.9.0"
-    ],
-    "labels": ["renovate"],
-    "npm": {
-      "rangeStrategy": "bump"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":separateMultipleMajorReleases"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 10-21 * * 1-5"],
+  "labels": ["renovate"],
+  "prConcurrentLimit": 5,
+  "internalChecksFilter": "strict",
+  "npm": { "rangeStrategy": "bump" },
+  "pin": { "automerge": true },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"]
+  },
+  "packageRules": [
+    {
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "matchPackageNames": ["@types/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "matchDepTypes": ["action"],
+      "matchPackageNames": ["!actions/**"],
+      "pinDigests": true
+    },
+    {
+      "groupName": "linters",
+      "matchPackageNames": [
+        "knip",
+        "textlint",
+        "textlint-**",
+        "@textlint/**",
+        "eslint",
+        "eslint-**",
+        "@eslint/**",
+        "@typescript-eslint/**",
+        "prettier",
+        "prettier-**",
+        "cspell",
+        "@cspell/**",
+        "markdownlint-cli2",
+        "markdownlint",
+        "stylelint",
+        "stylelint-**"
+      ]
     }
-  }
+  ]
+}
